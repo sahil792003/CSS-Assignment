@@ -1,107 +1,324 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Offerings</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Sahara Travel Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            /* Background image covering the entire page */
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.2)),
+                url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?q=80&w=1176&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') repeat center center fixed;
+                background-size: cover;
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+        .logo img {
+            height: 45px;
+            filter: brightness(0) invert(1);
+            /* Forces logo to white */
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-left: 35px;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        .menu-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+       
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 150px 8% 50px 8%;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hero-text {
+            padding-right: 20px;
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4.5rem, 8vw, 7.5rem);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-text p {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+            opacity: 0.9;
+            max-width: 550px;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            padding: 12px 50px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .explore-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            position: relative;
+            height: 220px;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding: 25px 20px;
+            background-size: cover;
+            background-position: center;
+            text-decoration: none;
+            color: #fff;
+            transition: transform 0.3s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+  
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.6) 100%);
+            z-index: 1;
+        }
+
+        .card-1 {
+            background-image: url('https://images.unsplash.com/photo-1547234935-80c7145ec969?auto=format&fit=crop&w=600&q=80');
+        }
+
+        .card-2 {
+            background-image: url('https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=600&q=80');
+        }
+
+        .card-3 {
+            background-image: url('https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=600&q=80');
+        }
+
+        .card-4 {
+            background-image: url('https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=600&q=80');
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card p {
+            font-size: 12px;
+            opacity: 0.8;
+            line-height: 1.5;
+            position: relative;
+            z-index: 2;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+
+       
+
+       
+        @media (max-width: 991px) {
+            header {
+                padding: 20px 5%;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding-top: 120px;
+                text-align: left;
+            }
+
+            .hero-text {
+                padding-right: 0;
+            }
+
+            .hero-text p {
+                max-width: 100%;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                /* Stacks cards vertically as seen in mobile mockup */
+                gap: 25px;
+                padding-bottom: 50px;
+            }
+
+            .card {
+                height: 180px;
+                /* Shorter landscape cards for clean mobile scrolling */
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                display: none;
+                /* Hides desktop inline links on tiny screens to use mobile menu */
+            }
+
+            .hero-text h1 {
+                font-size: 4rem;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <div class="page-container">
-        
-        <header class="section-title rainbow-gradient">
-            <h1>OUR OFFERINGS</h1>
-        </header>
+    <header>
+        <div class="logo">
+            <img src="https://www.svgrepo.com/show/415124/camel.svg" alt="Logo">
+        </div>
+        <div class="nav-container">
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">Region</a>
+                <a href="#">About</a>
+            </nav>
+            <button class="menu-btn" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
 
-        <nav class="nav-container">
-            <ul>
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Contact Us</a></li>
-                <li><a href="#">Review Us</a></li>
-            </ul>
-        </nav>
+    <main class="hero-container">
 
-        <section class="offerings-container">
-            <div class="offering-box">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quia corporis laudantium dignissimos animi quidem voluptatibus dolor accusamus odit, a nemo!
-            </div>
-            <div class="offering-box">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quia corporis laudantium dignissimos animi quidem voluptatibus dolor accusamus odit, a nemo!
-            </div>
-            <div class="offering-box">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quia corporis laudantium dignissimos animi quidem voluptatibus dolor accusamus odit, a nemo!
-            </div>
-            <div class="offering-box center-bottom-box">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quia corporis laudantium dignissimos animi quidem voluptatibus dolor accusamus odit, a nemo!
-            </div>
+        <section class="hero-text">
+            <h1>Sahara</h1>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolorum delectus iste rem velit obcaecati
+                aliquid, odit alias culpa pariatur exercitationem impedit beatae in dolore voluptate illo quia
+                distinctio dicta eum.</p>
+            <a href="#" class="explore-btn">Explore</a>
         </section>
 
-        <section class="section-title red-orange-gradient">
-            <h2>OUR TOP PERFORMER IN JEE ADVANCE.</h2>
+        <section class="cards-grid">
+            <a href="#" class="card card-1">
+                <h3>Western Desert</h3>
+                <p>Lorem, ipsum dolor sit amet consectetur vero consequatur debitis.</p>
+            </a>
+
+            <a href="#" class="card card-2">
+                <h3>Al Bagawat</h3>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing debitis.</p>
+            </a>
+
+            <a href="#" class="card card-3">
+                <h3>Pyramid of Giza</h3>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit.</p>
+            </a>
+
+            <a href="#" class="card card-4">
+                <h3>Kalahari Desert</h3>
+                <p>Lorem, ipsum dolor sit amet consectetur consequatur debitis.</p>
+            </a>
         </section>
 
-        <section class="performers-panel">
-            <div class="performer-card">
-                <h3><a href="#">Akash Gupta</a></h3>
-                <p class="score">213/300</p>
-                <p class="destination">GOT IIT BOMBAY.</p>
-            </div>
-            <div class="performer-card">
-                <h3><a href="#">Rishav</a></h3>
-                <p class="score">203/300</p>
-                <p class="destination">GOT DELHI.</p>
-            </div>
-            <div class="performer-card">
-                <h3><a href="#">Gavrav Raj</a></h3>
-                <p class="score">192/300</p>
-                <p class="destination">GOT IIT ROORKEE.</p>
-            </div>
-            <div class="performer-card">
-                <h3><a href="#">Shivam Chauhan</a></h3>
-                <p class="score">176/300</p>
-                <p class="destination">GOT IIT KANPUR.</p>
-            </div>
-        </section>
-
-        <section class="career-header">
-            <h2>THE BEST PLACE FOR BEST CAREER</h2>
-        </section>
-
-        <section class="info-grid-container">
-            <div class="grid-row-top">
-                <div class="info-block light-green">
-                    You can ask doubt in our doubt section.
-                </div>
-                <div class="info-block light-blue">
-                    Get 30% Off by applying code while purchasing course.
-                </div>
-                <div class="info-block dark-blue">
-                    We assure that your hard work & our teaching will give bright future.
-                </div>
-                <div class="info-block sidebar-list">
-                    <ol>
-                        <li><a href="#">Study Material</a></li>
-                        <li><a href="#">Tests</a></li>
-                        <li><a href="#">Doubt Mentors</a></li>
-                        <li><a href="#">Lecture</a></li>
-                        <li><a href="#">Our Subscription</a></li>
-                        <li><a href="#">Our Faculty</a></li>
-                    </ol>
-                </div>
-            </div>
-            <div class="grid-row-bottom">
-                <div class="info-block orange-full-width">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum nulla molestiae deleniti ipsa quos repudiandae tempore illo recusandae exercitationem ex?
-                </div>
-            </div>
-        </section>
-
-        <footer class="cyan-footer">
-            ALL THE BEST!
-        </footer>
-
-    </div>
+    </main>
 
 </body>
+
 </html>
